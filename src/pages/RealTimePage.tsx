@@ -14,7 +14,6 @@ import chuncheonNew from "../assets/images/mockImage/recent/chuncheon.png";
 import jejudoNew from "../assets/images/mockImage/recent/jejudo.png";
 import sokchoNew from "../assets/images/mockImage/recent/sockcho.png";
 import songdoNew from "../assets/images/mockImage/recent/songdo.png";
-import Loading from "../components/Loading";
 import WeatherCompo from "../components/realtime/WeatherCompo";
 import NdviService from "../service/ndvi/NdviService";
 
@@ -80,7 +79,7 @@ const RealTimePage = () => {
     lng: selectedZone.lng,
   });
 
-  const { data, isSuccess, isError, isLoading } = useQuery({
+  const { data } = useQuery({
     queryKey: ["ndviData", selectedZone.name],
     queryFn: () => NdviService.getNdviPerPlace(selectedZone.apiName),
     retry: 2,
@@ -145,22 +144,16 @@ const RealTimePage = () => {
               </span>
             </div>
           </div>
-          {isLoading ? (
-            <Loading />
-          ) : isError ? (
-            <div className="text-red-500">Error loading data</div>
-          ) : isSuccess && data ? (
-            <div className={"relative rounded-lg overflow-hidden"}>
+          <div className={"relative rounded-lg overflow-hidden"}>
               <img
                 src={leftSideImg}
                 alt={`${selectedZone.name} on ${dates.past}`}
                 className="w-full h-auto rounded-lg object-cover aspect-video"
               />
               <div className="absolute bottom-2 left-2 bg-black bg-opacity-70 text-white px-2 py-1 rounded text-xs">
-                NDVI: {data.ndvi_past}
+                NDVI: {data?.ndvi_past || 'N/A'}
               </div>
             </div>
-          ) : null}
         </div>
 
         {/* <div className="bg-white p-4 rounded-lg shadow-sm overflow-hidden">
@@ -196,22 +189,16 @@ const RealTimePage = () => {
             </div>
           </div>
 
-          {isLoading ? (
-            <Loading />
-          ) : isError ? (
-            <div className="text-red-500">Error loading data</div>
-          ) : isSuccess && data ? (
-            <div className={"relative rounded-lg overflow-hidden"}>
+          <div className={"relative rounded-lg overflow-hidden"}>
               <img
                 src={rightSideImg}
                 alt={`${selectedZone.name} on ${dates.present}`}
                 className="w-full h-auto rounded-lg object-cover aspect-video"
               />
               <div className="absolute bottom-2 left-2 bg-black bg-opacity-70 text-white px-2 py-1 rounded text-xs">
-                NDVI: {data.ndvi_current}
+                NDVI: {data?.ndvi_current || 'N/A'}
               </div>
             </div>
-          ) : null}
         </div>
       </div>
 
